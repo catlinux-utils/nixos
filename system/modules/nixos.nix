@@ -2,10 +2,30 @@
   pkgs,
   inputs,
   vars,
+  lib,
+  config,
   ...
 }:
 
 {
+
+  image.modules.iso = { lib, config, ... }: {
+    swapDevices = lib.mkImageMediaOverride [ ];
+    boot.initrd.luks.devices = lib.mkImageMediaOverride { };
+
+    fileSystems = lib.mkImageMediaOverride (
+      config.lib.isoFileSystems or {
+        "/" = {
+          fsType = "tmpfs";
+          options = [ "mode=0755" ];
+        };
+      }
+    );
+
+    isoImage.makeEfiBootable = true;
+    isoImage.makeUsbBootable = true;
+  };
+
   i18n.defaultLocale = "${vars.defaultLocale}";
 
   i18n.extraLocales = [
