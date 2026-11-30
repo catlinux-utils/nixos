@@ -10,7 +10,11 @@ with lib;
   config = mkIf (vars.modules.virtualisation.enable or false) {
     environment.systemPackages = with pkgs; [
       docker-compose
+      dnsmasq
     ];
+
+    virtualisation.libvirtd.enable = true;
+    programs.virt-manager.enable = true;
 
     virtualisation = {
       containers.enable = true;

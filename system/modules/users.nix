@@ -17,6 +17,7 @@
       "render"
       "docker"
       "podman"
+      "libvirtd"
     ];
     shell = pkgs.zsh;
     initialPassword = "${vars.initialPassword}";

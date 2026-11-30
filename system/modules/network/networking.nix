@@ -2,7 +2,20 @@
 {
   networking.hostName = "${vars.networkingHostName}";
 
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+  };
+
+  networking.firewall = {
+    allowedUDPPorts = [
+      53
+      67
+      68
+    ];
+    allowedTCPPorts = [ 53 ];
+    trustedInterfaces = [ "virbr0" ];
+  };
+
   systemd.services.NetworkManager-wait-online.enable = false;
 
   networking.nameservers = [

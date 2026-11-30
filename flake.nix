@@ -9,6 +9,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
+    bluevein.url = "github:meowrch/BlueVein";
+
   };
 
   outputs =
@@ -16,6 +18,7 @@
       self,
       nixpkgs,
       home-manager,
+      bluevein,
       ...
     }@inputs:
     {
@@ -24,6 +27,7 @@
           inputs
           nixpkgs
           home-manager
+          bluevein
           ;
       };
     };

@@ -2,6 +2,7 @@
   inputs,
   nixpkgs,
   home-manager,
+  bluevein,
 }:
 let
   system = "x86_64-linux";
@@ -30,6 +31,7 @@ let
       modules = [
         ./${hostName}/hardware-configuration.nix
         ../system
+        bluevein.nixosModules.default
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;

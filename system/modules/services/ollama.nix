@@ -11,7 +11,7 @@ with lib;
 
     services.ollama = {
       enable = true;
-      package = pkgs.ollama-rocm;
+      package = pkgs.ollama-vulkan;
       rocmOverrideGfx = "10.3.0"; # sets HSA_OVERRIDE_GFX_VERSION internally
       environmentVariables = {
         OLLAMA_FLASH_ATTENTION = "0";

@@ -1,4 +1,7 @@
-{ ... }:
+{
+  config,
+  ...
+}:
 {
   hardware.bluetooth = {
     enable = true;
@@ -21,4 +24,5 @@
       };
     };
   };
+  services.bluevein.enable = true;
 }
