@@ -18,6 +18,7 @@ with lib;
         "--password-store=gnome-libsecret"
         "--enable-accelerated-video-decode"
         "--disable-features=WaylandWpColorManagerV1"
+        "--enable-features=MiddleClickAutoscroll"
       ];
 
     };
